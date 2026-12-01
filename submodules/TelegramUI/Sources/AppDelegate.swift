@@ -701,14 +701,13 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             return true
         }
         
-        var isDebugConfiguration = false
         #if DEBUG
-        isDebugConfiguration = true
+        let isDebugConfiguration = true
+        #else
+        let isDebugConfiguration = false
         #endif
         
-        if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
-            isDebugConfiguration = true
-        }
+        // AlfaGram: no behaviour depends on a sandbox (TestFlight / App Review) receipt (App Review 5.6).
         
         if isDebugConfiguration || buildConfig.isInternalBuild {
             LoggingSettings.defaultSettings = LoggingSettings(logToFile: true, logToConsole: false, redactSensitiveData: true)
@@ -716,7 +715,12 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             LoggingSettings.defaultSettings = LoggingSettings(logToFile: false, logToConsole: false, redactSensitiveData: true)
         }
         
+        #if DEBUG
         let isUITest = CommandLine.arguments.contains("--ui-test")
+        #else
+        // AlfaGram: UI-test launch switches exist only in debug builds.
+        let isUITest = false
+        #endif
 
         let rootPath: String
         if isUITest {
@@ -3324,7 +3328,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                 }
             }
             |> deliverOnMainQueue).start(next: { sharedContext, urlString in
-                guard buildConfig.isInternalBuild || sharedContext.sharedContext.immediateExperimentalUISettings.enableUpdates else {
+                // AlfaGram: no self-update check from a server URL in the shipped app (App Review 5.6).
+                guard buildConfig.isInternalBuild else {
                     return
                 }
                 guard let url = urlString.flatMap({ URL(string: $0) }) else {

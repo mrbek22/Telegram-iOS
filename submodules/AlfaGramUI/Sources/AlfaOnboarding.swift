@@ -20,11 +20,10 @@ public final class AlfaOnboardingController: UIViewController {
 
     private let features: [Feature] = [
         Feature(symbol: "eye.slash.fill", title: "Ghost rejim", text: "Onlayn ko'rinmasdan o'qing: «yozyapti» va «o'qildi» yuborilmaydi. Chatlar ro'yxati tepasidagi ko'z belgisi bilan bir bosishda yoqing."),
-        Feature(symbol: "trash.fill", title: "O'chirilgan xabarlar qoladi", text: "Suhbatdoshingiz xabarni o'chirsa ham, u sizda 🗑 belgisi bilan saqlanib qoladi."),
+        Feature(symbol: "trash.fill", title: "O'chirilgan xabarlar", text: "Xohlasangiz yoqing: suhbatdosh o'chirgan xabar sizda 🗑 belgisi bilan qoladi. Sukut bo'yicha o'chiq."),
         Feature(symbol: "clock.arrow.circlepath", title: "Tahrir tarixi", text: "Tahrirlangan xabarni bosib turing → «Tahrir tarixi» — barcha oldingi matnlarni ko'rasiz."),
         Feature(symbol: "lock.fill", title: "Chat qulfi", text: "Chatni bosib turing → «Chatni qulflash». U Face ID yoki parol bilan ochiladi, xabarlari ro'yxatda va bildirishnomada ko'rinmaydi."),
-        Feature(symbol: "play.circle.fill", title: "Story'larni anonim ko'rish", text: "Story'larni muallifga bildirmasdan ko'ring — bu sukut bo'yicha yoqilgan."),
-        Feature(symbol: "person.2.fill", title: "10 ta akkaunt", text: "10 tagacha akkauntni bitta ilovada ishlating. Keraklisini «Maxfiy akkauntlar»da yashirib qo'ying."),
+        Feature(symbol: "person.2.fill", title: "10 ta akkaunt", text: "10 tagacha akkauntni bitta ilovada ishlating va bir bosishda almashtiring."),
         Feature(symbol: "video.circle.fill", title: "Dumaloq video kamerasi", text: "Dumaloq video tugmasini bosib turing — old yoki orqa kamerani tanlaysiz, yozuv qo'lsiz davom etadi."),
         Feature(symbol: "checkmark.shield.fill", title: "Havola himoyasi", text: "Soxta bank, Click, Payme yoki Telegram saytlari va «sovg'a» va'da qiluvchi havolalarni ochishdan oldin ogohlantiramiz."),
         Feature(symbol: "character.bubble.fill", title: "O'zbekcha va kirillcha", text: "Ilova o'zbek tilida, xohlasangiz kirillda. Lotincha yozganingizni kirillda yuborish ham mumkin."),

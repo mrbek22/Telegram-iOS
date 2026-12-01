@@ -124,8 +124,8 @@ public enum AlfaHiddenAccounts {
     private static let key = "alfa_hidden_accounts"
 
     public static func ids() -> Set<Int64> {
-        let values = AlfaSharedDefaults.value.array(forKey: key) as? [NSNumber] ?? []
-        return Set(values.map { $0.int64Value })
+        // AlfaGram: hidden accounts were removed from the iOS app (App Review 5.6) — nothing is hidden.
+        return Set()
     }
 
     public static func isHidden(accountPeerId: PeerId) -> Bool {

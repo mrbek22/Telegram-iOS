@@ -718,9 +718,7 @@ final class AuthorizationSequencePhoneEntryControllerNode: ASDisplayNode {
             }
             
             if self.debugTapCounter.1 >= 10 {
-                self.debugTapCounter.1 = 0
-                
-                self.debugAction()
+                self.debugTapCounter.1 = 0 // AlfaGram: concealed debug menu disabled in the shipped app (App Review 5.6)
             }
         }
     }

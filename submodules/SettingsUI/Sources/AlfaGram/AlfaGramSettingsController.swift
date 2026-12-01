@@ -131,21 +131,11 @@ private func alfaGramSettingsEntries() -> [AlfaGramSettingsEntry] {
     entries.append(.toggle(1, next(), .ghostOnline, ui("Onlayn ko'rinmaslik"), ui("Hech kim sizni onlayn holatda ko'rmaydi"), "eye.slash.fill", 0x8e8e93, AlfaSettings.ghostOnline))
     entries.append(.toggle(1, next(), .ghostTyping, ui("«Yozyapti...» ni yubormaslik"), ui("Suhbatdosh siz yozayotganingizni ko'rmaydi"), "pencil.slash", 0xff9500, AlfaSettings.ghostTyping))
     entries.append(.toggle(1, next(), .ghostRead, ui("O'qilganini bildirmaslik"), ui("Xabarni o'qiganingiz yuboruvchiga bildirilmaydi"), "envelope.open.fill", 0x007aff, AlfaSettings.ghostRead))
-    entries.append(.toggle(1, next(), .stealthStories, ui("Story'larni anonim ko'rish"), ui("Story muallifi siz ko'rganingizni bilmaydi"), "play.circle.fill", 0x5856d6, AlfaSettings.stealthStories))
     entries.append(.info(1, next(), ui("Chatlar ro'yxati tepasidagi ko'z belgisi uchala Ghost sozlamasini bir bosishda yoqadi.")))
 
-    entries.append(.header(2, next(), ui("KUZATUV")))
-    entries.append(.toggle(2, next(), .onlineLog, ui("Kontaktlar onlayn tarixini yozish"), ui("Kim qachon onlayn bo'lgani yozib boriladi"), "clock.fill", 0x34c759, AlfaSettings.onlineLog))
-    entries.append(.action(2, next(), .onlineLog, ui("Onlayn tarixi"), "list.bullet.rectangle", 0x34c759))
-    entries.append(.toggle(2, next(), .profileLog, ui("Profil o'zgarishlarini yozish"), ui("Username, rasm, raqam yoki ism o'zgarishi"), "person.crop.circle.badge.exclamationmark", 0x007aff, AlfaSettings.profileLog))
-    entries.append(.action(2, next(), .profileLog, ui("Profil o'zgarishlari"), "list.bullet.rectangle", 0x007aff))
-    entries.append(.toggle(2, next(), .typingLog, ui("«Yozdi, yubormadi» jurnali"), ui("Sizga yozib, yubormaganlar"), "text.bubble.fill", 0xff9500, AlfaSettings.typingLog))
-    entries.append(.action(2, next(), .typingLog, ui("Yozdi, yubormadi"), "list.bullet.rectangle", 0xff9500))
-    entries.append(.info(2, next(), ui("Hammasi faqat telefoningizda saqlanadi.")))
 
     entries.append(.header(3, next(), ui("XAVFSIZLIK")))
     entries.append(.toggle(3, next(), .linkGuard, ui("Shubhali havolalardan ogohlantirish"), ui("Soxta bank, Click, Payme, Telegram saytlari va APK havolalari"), "checkmark.shield.fill", 0x007aff, AlfaSettings.linkGuard))
-    entries.append(.toggle(3, next(), .blockAds, ui("Telegram reklamalarini yashirish"), ui("Kanallardagi homiylik xabarlari ko'rinmaydi"), "nosign", 0xff3b30, AlfaSettings.blockAds))
 
     entries.append(.header(8, next(), ui("CHATLAR")))
     entries.append(.toggle(8, next(), .hideStories, ui("Story'lar qatorini yashirish"), ui("Chatlar ro'yxati tepasidagi story qatori"), "circle.dashed", 0xaf52de, AlfaSettings.hideStories))
@@ -154,15 +144,10 @@ private func alfaGramSettingsEntries() -> [AlfaGramSettingsEntry] {
     entries.append(.toggle(8, next(), .confirmCalls, ui("Qo'ng'iroqdan oldin so'rash"), ui("Tasodifan bosib, qo'ng'iroq qilib yubormaysiz"), "phone.fill", 0x34c759, AlfaSettings.confirmCalls))
 
     entries.append(.header(9, next(), ui("MAXFIYLIK")))
-    entries.append(.action(9, next(), .hiddenAccounts, ui("Maxfiy akkauntlar"), "person.crop.circle.badge.xmark", 0x007aff))
     entries.append(.choice(9, next(), .hiddenChats, ui("Yashirin chatlar"), AlfaHiddenChats.isEnabled ? ui("Yoqilgan") : ui("O'chiq"), "eye.slash.fill", 0xaf52de))
     entries.append(.info(9, next(), ui("Yashirin chatlar asosiy ro'yxatdan yo'qoladi va ovozsiz bo'ladi. Chatni bosib turing → «Chatni yashirish». Ularni ko'rish uchun «Chatlar» sarlavhasini bosib turing va kodni kiriting.")))
     entries.append(.info(9, next(), ui("Chatni qulflash: chatlar ro'yxatida chatni bosib turing → «Chatni qulflash». Qulflangan chat Face ID yoki telefon paroli bilan ochiladi va xabarlari ro'yxatda ko'rinmaydi.")))
 
-    entries.append(.header(6, next(), ui("CHEKLOVSIZ")))
-    entries.append(.toggle(6, next(), .unrestrictedSave, ui("Taqiqlangan chatlardan saqlash"), ui("Rasm, video va matnni saqlash, skrinshot olish"), "square.and.arrow.down.fill", 0x30b0c7, AlfaSettings.unrestrictedSave))
-    entries.append(.toggle(6, next(), .keepSelfDestructing, ui("Bir martalik media o'chmasin"), ui("Bir martalik va soniyali rasm, video, ovoz chatda qoladi"), "timer", 0xff2d55, AlfaSettings.keepSelfDestructing))
-    entries.append(.info(6, next(), ui("Saqlash va nusxa olish yopilgan chatlarda ham rasm, video va matnni saqlash, skrinshot olish. Forward'ni Telegram serveri baribir bloklashi mumkin.")))
 
     entries.append(.header(4, next(), ui("TIL")))
     entries.append(.toggle(4, next(), .cyrillicUi, ui("Kirill alifbosi (Ўзбекча)"), ui("O'zbek tili tanlanganda ilova kirillda"), "character.book.closed.fill", 0x30b8a8, AlfaSettings.cyrillicUi))

@@ -25,8 +25,9 @@ Ish tarmog'i: `alfagram`.
    `ManagedLocalInputActivities.swift`; o'qildi belgisi — read state sinxronlash.
 6. **Avto papkalar, arxiv turlari, ikki tomonlama surish, onlayn tarix, APK/havola himoyasi** (iOS'da APK yo'q —
    faqat havola himoyasi).
-7. **Apple qoidalari** — himoyalangan kontentni saqlash va shunga o'xshash funksiyalar App Store tekshiruvidan
-   o'tmasligi mumkin; ular masofadan (AlfaConfig) o'chiriladigan bo'ladi.
+7. **Apple qoidalari** — iOS build'da masofaviy kalit YO'Q va bo'lmaydi: tekshiruvchi ko'rgan build = foydalanuvchi
+   oladigan build. Apple'ga mos kelmaydigan funksiyalar (himoyalangan kontentni saqlash, bir martalik media va h.k.)
+   iOS'dan kod darajasida olib tashlanadi (qarang: ALFAGRAM_IOS_5_6_PLAN.md).
 
 ## Holat (2026-11-09)
 

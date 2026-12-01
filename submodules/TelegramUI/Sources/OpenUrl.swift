@@ -1034,7 +1034,7 @@ private func openCheckedExternalUrl(context: AccountContext, urlContext: OpenURL
                             case "devices":
                                 section = .legacy(.devices)
                             case "enable_log":
-                                section = .legacy(.enableLog)
+                                break // AlfaGram: debug settings are not reachable by link (App Review 5.6)
                             case "phone_privacy":
                                 section = .legacy(.phonePrivacy)
                             case "login_email":

@@ -100,7 +100,6 @@ final class ContactsControllerNode: ASDisplayNode, ASGestureRecognizerDelegate {
         self.stringsPromise.set(.single(self.presentationData.strings))
         
         var inviteImpl: (() -> Void)?
-        var alfaProfileLogImpl: (() -> Void)?
         var alfaNewGroupImpl: (() -> Void)?
         var alfaNewChannelImpl: (() -> Void)?
         
@@ -113,9 +112,8 @@ final class ContactsControllerNode: ASDisplayNode, ASGestureRecognizerDelegate {
                 alfaNewGroupImpl?()
             }), ContactListAdditionalOption(title: strings.Compose_NewChannel, icon: .generic(UIImage(bundleImageName: "Contact List/CreateChannelActionIcon")!), action: {
                 alfaNewChannelImpl?()
-            }), ContactListAdditionalOption(title: AlfaCyrillic.ui("Profil o'zgarishlari"), icon: .generic(UIImage(bundleImageName: "Contact List/LinkActionIcon")!), action: {
-                alfaProfileLogImpl?()
             })]
+            // AlfaGram: «Profile changes» log removed from the iOS app (App Review 5.6).
             switch sortOrder {
                 case .presence:
                     return .orderedByPresence(options: options)
@@ -165,9 +163,6 @@ final class ContactsControllerNode: ASDisplayNode, ASGestureRecognizerDelegate {
             if let strongSelf = self {
                 strongSelf.openInvite?()
             }
-        }
-        alfaProfileLogImpl = { [weak self] in
-            self?.openAlfaProfileLog?()
         }
         alfaNewGroupImpl = { [weak self] in
             self?.openAlfaNewGroup?()

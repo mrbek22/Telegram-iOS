@@ -53,10 +53,14 @@ public enum AlfaSettings {
 
         public var defaultValue: Bool {
             switch self {
-            case .saveDeletedMessages, .saveEditHistory, .blockAds, .linkGuard, .showMessageId, .onlineLog, .profileLog, .typingLog, .unrestrictedSave, .stealthStories:
+            // App Review 5.6: anything that changes behaviour toward other people or
+            // content owners starts OFF — the user turns it on explicitly.
+            case .saveEditHistory, .linkGuard, .showMessageId:
                 return true
-            case .roundVideoAsk, .keepSelfDestructing, .confirmCalls:
+            case .roundVideoAsk, .confirmCalls:
                 return true
+            case .saveDeletedMessages, .blockAds, .onlineLog, .profileLog, .typingLog, .unrestrictedSave, .stealthStories, .keepSelfDestructing:
+                return false
             case .ghostOnline, .ghostTyping, .ghostRead, .cyrillicUi, .sendCyrillic, .newLatinUi, .sendNewLatin, .hideStories, .silentSend, .roundVideoBackCamera:
                 return false
             }
@@ -128,16 +132,13 @@ public enum AlfaSettings {
     }
 
     public static var stealthStories: Bool {
-        // One-time switch-on for builds where it used to be off by default (user request, 2026-11-20).
-        if !flag("stealthStoriesOnV2") {
-            setFlag("stealthStoriesOnV2", true)
-            UserDefaults.standard.set(true, forKey: Key.stealthStories.defaultsKey)
-        }
-        return value(.stealthStories)
+        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
+        return false
     }
 
     public static var blockAds: Bool {
-        return value(.blockAds)
+        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
+        return false
     }
 
     public static var linkGuard: Bool {
@@ -149,15 +150,18 @@ public enum AlfaSettings {
     }
 
     public static var onlineLog: Bool {
-        return value(.onlineLog)
+        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
+        return false
     }
 
     public static var profileLog: Bool {
-        return value(.profileLog)
+        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
+        return false
     }
 
     public static var typingLog: Bool {
-        return value(.typingLog)
+        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
+        return false
     }
 
     /// Ghost mode as one switch: hidden online status, no "typing…", no read receipts.
@@ -204,7 +208,8 @@ public enum AlfaSettings {
     }
 
     public static var keepSelfDestructing: Bool {
-        return value(.keepSelfDestructing)
+        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
+        return false
     }
 
     public static var confirmCalls: Bool {
@@ -212,12 +217,8 @@ public enum AlfaSettings {
     }
 
     public static var unrestrictedSave: Bool {
-        // One-time switch-on for builds where it used to be off by default (user request, 2026-11-20).
-        if !flag("unrestrictedSaveOnV2") {
-            setFlag("unrestrictedSaveOnV2", true)
-            UserDefaults.standard.set(true, forKey: Key.unrestrictedSave.defaultsKey)
-        }
-        return value(.unrestrictedSave)
+        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
+        return false
     }
 
     // MARK: - Small persistent counters and flags (not switches)
