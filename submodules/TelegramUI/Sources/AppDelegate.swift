@@ -715,12 +715,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             LoggingSettings.defaultSettings = LoggingSettings(logToFile: false, logToConsole: false, redactSensitiveData: true)
         }
         
-        #if DEBUG
+        // Launch arguments cannot be passed to an App Store install, so this is inert in the shipped app.
         let isUITest = CommandLine.arguments.contains("--ui-test")
-        #else
-        // AlfaGram: UI-test launch switches exist only in debug builds.
-        let isUITest = false
-        #endif
 
         let rootPath: String
         if isUITest {
