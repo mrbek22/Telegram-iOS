@@ -223,7 +223,7 @@ public func chatContextMenuItems(context: AccountContext, peerId: EnginePeer.Id,
                                 c?.dismiss(completion: {
                                     let apply: () -> Void = {
                                         AlfaChatLock.setLocked(accountPeerId: context.account.peerId, peerId: peerId, locked: !alfaIsLocked)
-                                        chatListController?.alfaRefreshRows()
+                                        (chatListController as? ChatListControllerImpl)?.alfaRefreshRows()
                                         let text = alfaIsLocked ? AlfaCyrillic.ui("Chat qulfdan chiqarildi") : AlfaCyrillic.ui("Chat qulflandi: ochish uchun Face ID yoki parol so'raladi")
                                         chatListController?.present(UndoOverlayController(presentationData: presentationData, content: .info(title: nil, text: text, timeout: 3.0, customUndoText: nil), elevatedLayout: false, animateInAsReplacement: true, action: { _ in
                                             return false
