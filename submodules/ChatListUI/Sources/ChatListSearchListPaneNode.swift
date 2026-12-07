@@ -3592,24 +3592,6 @@ final class ChatListSearchListPaneNode: ASDisplayNode, ChatListSearchPaneNode {
                     entries.append(.addContact(finalQuery, presentationData.theme, presentationData.strings))
                 }
 
-                // AlfaGram: hidden chats (not revealed with their code) never show in search — neither the chat
-                // nor its messages.
-                if !AlfaHiddenChats.isRevealed {
-                    let alfaAccountPeerId = context.account.peerId
-                    entries = entries.filter { entry in
-                        switch entry {
-                        case let .localPeer(peer, _, _, _, _, _, _, _, _, _, _, _):
-                            return !AlfaHiddenChats.isHidden(accountPeerId: alfaAccountPeerId, peerId: peer.id)
-                        case let .globalPeer(foundPeer, _, _, _, _, _, _, _, _, _, _):
-                            return !AlfaHiddenChats.isHidden(accountPeerId: alfaAccountPeerId, peerId: foundPeer.peer.id)
-                        case let .message(message, _, _, _, _, _, _, _, _, _, _, _, _, _, _):
-                            return !AlfaHiddenChats.isHidden(accountPeerId: alfaAccountPeerId, peerId: message.id.peerId)
-                        default:
-                            return true
-                        }
-                    }
-                }
-
                 return (entries, isSearching, query)
             }
         }

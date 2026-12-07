@@ -459,10 +459,13 @@ private func openCheckedExternalUrl(context: AccountContext, urlContext: OpenURL
         if let scheme = parsedUrl.scheme, (scheme == "tg" || scheme == context.sharedContext.applicationBindings.appSpecificScheme) {
             var convertedUrl: String?
             let host = parsedUrl.host?.lowercased() ?? ""
+            #if DEBUG
+            // AlfaGram: debug screens are not reachable by link in the shipped app (App Review 5.6).
             if host == "debug", parsedUrl.path == "/crash_reports" {
                 handleResolvedUrl(.settings(.path("debug/crash_reports")))
                 return
             }
+            #endif
             #if DEBUG
             if host == "debug", parsedUrl.path == "/widget_profile" {
                 // The bot-profile widget design's debug path (§6.8) for driving a simulator, as Debug Settings ▸ "Open

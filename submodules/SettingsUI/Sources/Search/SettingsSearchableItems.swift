@@ -4385,6 +4385,8 @@ func settingsSearchableItems(
         
         var allItems: [SettingsSearchableItem] = []
 
+        #if DEBUG
+        // AlfaGram: no debug screens in the shipped app's settings search (App Review 5.6).
         allItems.append(SettingsSearchableItem(
             id: "debug/crash_reports",
             title: "Crash Logs",
@@ -4394,6 +4396,7 @@ func settingsSearchableItems(
                 present(.push, crashReportsController(sharedContext: context.sharedContext, context: context))
             }
         ))
+        #endif
         
         // AlfaGram: its settings — found by search, and opened by tg://settings/alfagram (the chat list "⋯" → Tools).
         allItems.append(SettingsSearchableItem(

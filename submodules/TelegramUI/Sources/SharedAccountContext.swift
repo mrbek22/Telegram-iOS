@@ -2760,15 +2760,10 @@ public final class SharedAccountContextImpl: SharedAccountContext {
     /// killswitch value that account's server sent and the debug opt-out (`ChatListV2Switch`); later calls return the
     /// first decision.
     func latchChatListV2(appConfiguration: AppConfiguration, accountId: AccountRecordId) -> Bool {
+        // AlfaGram: always the classic chat list — every AlfaGram chat-list feature (Ghost button, local tabs,
+        // greeting, select all) lives in ChatListControllerImpl; ChatListV2Screen has none of them.
         return self.chatListV2Latch.decide {
-            let debugOptOut = self.immediateExperimentalUISettings.chatListLegacy
-            let serverKillswitch = ChatListV2Switch.serverKillswitch(hasServerConfiguration: appConfiguration.data != nil, appConfigurationValue: { key in
-                return appConfiguration.data?[key]
-            })
-            let rememberedKillswitch = ChatListV2SwitchMemory().remembered(accountId: accountId.int64)
-            let result = ChatListV2Switch.opensV2(debugOptOut: debugOptOut, serverKillswitch: serverKillswitch, rememberedKillswitch: rememberedKillswitch)
-            Logger.shared.log("ChatListV2", "opens v2: \(result) (debug opt-out \(debugOptOut), server \(String(describing: serverKillswitch)), remembered \(String(describing: rememberedKillswitch)))")
-            return result
+            return false
         }
     }
     
