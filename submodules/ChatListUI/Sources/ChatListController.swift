@@ -379,10 +379,6 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController 
         if case let .chatList(alfaGroupId) = self.location, alfaGroupId == .root {
             AlfaOnlineLog.startPolling(account: context.account)
             AlfaChatListGreeting.shared.attach(context: context)
-            // AlfaGram: holding the «Chats» title opens (or hides again) the hidden chats.
-            self.alfaHiddenChatsObservers.append(NotificationCenter.default.addObserver(forName: AlfaHiddenChats.revealRequestNotification, object: nil, queue: .main, using: { [weak self] _ in
-                self?.alfaToggleHiddenChats()
-            }))
         }
         // AlfaGram: a chat was hidden or the hidden chats were revealed — every tab redraws.
         self.alfaHiddenChatsObservers.append(NotificationCenter.default.addObserver(forName: AlfaHiddenChats.didChangeNotification, object: nil, queue: .main, using: { [weak self] _ in
@@ -1068,12 +1064,6 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController 
             f(.default)
             self?.chatListDisplayNode.effectiveContainerNode.currentItemNode.alfaScrollToBottom()
         })))
-        if AlfaHiddenChats.isEnabled {
-            items.append(.action(ContextMenuActionItem(text: AlfaHiddenChats.isRevealed ? ui("Yashirin chatlarni yashirish") : ui("Yashirin chatlar"), icon: icon(AlfaHiddenChats.isRevealed ? "eye.slash" : "eye"), action: { [weak self] _, f in
-                f(.default)
-                self?.alfaToggleHiddenChats()
-            })))
-        }
 
         let contextController = makeContextController(presentationData: presentationData, source: .reference(HeaderContextReferenceContentSource(controller: self, sourceView: sourceView)), items: .single(ContextController.Items(content: .list(items))), gesture: nil)
         self.presentInGlobalOverlay(contextController)

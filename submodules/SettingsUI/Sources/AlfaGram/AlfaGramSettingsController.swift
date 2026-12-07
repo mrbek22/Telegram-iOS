@@ -144,8 +144,6 @@ private func alfaGramSettingsEntries() -> [AlfaGramSettingsEntry] {
     entries.append(.toggle(8, next(), .confirmCalls, ui("Qo'ng'iroqdan oldin so'rash"), ui("Tasodifan bosib, qo'ng'iroq qilib yubormaysiz"), "phone.fill", 0x34c759, AlfaSettings.confirmCalls))
 
     entries.append(.header(9, next(), ui("MAXFIYLIK")))
-    entries.append(.choice(9, next(), .hiddenChats, ui("Yashirin chatlar"), AlfaHiddenChats.isEnabled ? ui("Yoqilgan") : ui("O'chiq"), "eye.slash.fill", 0xaf52de))
-    entries.append(.info(9, next(), ui("Yashirin chatlar asosiy ro'yxatdan yo'qoladi va ovozsiz bo'ladi. Chatni bosib turing → «Chatni yashirish». Ularni ko'rish uchun «Chatlar» sarlavhasini bosib turing va kodni kiriting.")))
     entries.append(.info(9, next(), ui("Chatni qulflash: chatlar ro'yxatida chatni bosib turing → «Chatni qulflash». Qulflangan chat Face ID yoki telefon paroli bilan ochiladi va xabarlari ro'yxatda ko'rinmaydi.")))
 
 
