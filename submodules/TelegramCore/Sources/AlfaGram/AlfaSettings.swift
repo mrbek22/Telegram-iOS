@@ -14,20 +14,10 @@ public enum AlfaSettings {
         case ghostTyping
         /// Reading a private chat or a group does not tell the server (no `messages.readHistory`).
         case ghostRead
-        /// Stories are viewed without telling their author (no `stories.readStories` / `incrementStoryViews`).
-        case stealthStories
-        /// Sponsored messages in channels are not loaded.
-        case blockAds
         /// A suspicious link (lookalike bank/Telegram domain, APK download, punycode, raw IP…) asks before opening.
         case linkGuard
         /// "Copy ID" in the message context menu.
         case showMessageId
-        /// Contacts' online sessions are recorded on this device (`AlfaOnlineLog`).
-        case onlineLog
-        /// Contacts' username / photo / phone / name changes are recorded on this device (`AlfaProfileLog`).
-        case profileLog
-        /// "Typed but did not send" in private chats is recorded on this device (`AlfaTypingLog`).
-        case typingLog
         /// Uzbek interface in Cyrillic script (with the Uzbek language selected).
         case cyrillicUi
         /// Text typed in Latin is sent in Cyrillic.
@@ -36,8 +26,6 @@ public enum AlfaSettings {
         case newLatinUi
         /// Text typed in the current Latin is sent in the new Latin alphabet.
         case sendNewLatin
-        /// Saving and forwarding from chats that restrict it.
-        case unrestrictedSave
         /// The stories row above the chat list is not shown.
         case hideStories
         /// Every outgoing message is sent without a notification sound.
@@ -46,8 +34,6 @@ public enum AlfaSettings {
         case roundVideoAsk
         /// Round video messages start with the back camera (the last answer to `roundVideoAsk`).
         case roundVideoBackCamera
-        /// View-once and self-destructing photos, videos, voice and round messages stay in the chat after viewing.
-        case keepSelfDestructing
         /// A call (voice or video) asks «Call?» first, against accidental taps.
         case confirmCalls
 
@@ -59,7 +45,7 @@ public enum AlfaSettings {
                 return true
             case .roundVideoAsk, .confirmCalls:
                 return true
-            case .saveDeletedMessages, .blockAds, .onlineLog, .profileLog, .typingLog, .unrestrictedSave, .stealthStories, .keepSelfDestructing:
+            case .saveDeletedMessages:
                 return false
             case .ghostOnline, .ghostTyping, .ghostRead, .cyrillicUi, .sendCyrillic, .newLatinUi, .sendNewLatin, .hideStories, .silentSend, .roundVideoBackCamera:
                 return false
@@ -131,37 +117,12 @@ public enum AlfaSettings {
         return value(.ghostRead)
     }
 
-    public static var stealthStories: Bool {
-        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
-        return false
-    }
-
-    public static var blockAds: Bool {
-        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
-        return false
-    }
-
     public static var linkGuard: Bool {
         return value(.linkGuard)
     }
 
     public static var showMessageId: Bool {
         return value(.showMessageId)
-    }
-
-    public static var onlineLog: Bool {
-        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
-        return false
-    }
-
-    public static var profileLog: Bool {
-        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
-        return false
-    }
-
-    public static var typingLog: Bool {
-        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
-        return false
     }
 
     /// Ghost mode as one switch: hidden online status, no "typing…", no read receipts.
@@ -207,18 +168,8 @@ public enum AlfaSettings {
         return value(.roundVideoBackCamera)
     }
 
-    public static var keepSelfDestructing: Bool {
-        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
-        return false
-    }
-
     public static var confirmCalls: Bool {
         return value(.confirmCalls)
-    }
-
-    public static var unrestrictedSave: Bool {
-        // Removed from the iOS app (App Review 5.6 / Telegram API terms): always off, no switch.
-        return false
     }
 
     // MARK: - Small persistent counters and flags (not switches)

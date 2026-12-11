@@ -401,15 +401,10 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController,
         
         self.accessoryPanelContainer = ASDisplayNode()
 
-        // AlfaGram: kontaktlar onlayn tarixi (Ghost rejimda ham) va ilovaga kirgandagi salomlashuv
+        // AlfaGram: ilovaga kirgandagi salomlashuv
         if case let .chatList(alfaGroupId) = self.location, alfaGroupId == .root {
-            AlfaOnlineLog.startPolling(account: context.account)
             AlfaChatListGreeting.shared.attach(context: context)
         }
-        // AlfaGram: a chat was hidden or the hidden chats were revealed — every tab redraws.
-        self.alfaHiddenChatsObservers.append(NotificationCenter.default.addObserver(forName: AlfaHiddenChats.didChangeNotification, object: nil, queue: .main, using: { [weak self] _ in
-            self?.alfaRefreshAllTabs()
-        }))
 
         self.updateSideListTopicIcons()
         
@@ -711,9 +706,6 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController,
     }
     
     deinit {
-        for observer in self.alfaHiddenChatsObservers {
-            NotificationCenter.default.removeObserver(observer)
-        }
         self.openMessageFromSearchDisposable.dispose()
         self.sideListTopicIconsDisposable?.dispose()
         self.badgeDisposable?.dispose()
@@ -915,37 +907,6 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController,
     /// AlfaGram: «All» in the selection mode.
     func alfaToggleSelectAllChats() {
         self.chatListDisplayNode.effectiveContainerNode.currentItemNode.alfaToggleSelectAll()
-    }
-
-    /// AlfaGram: re-lays out the visible chat rows (after a chat was locked or unlocked).
-    private var alfaHiddenChatsObservers: [NSObjectProtocol] = []
-
-    /// AlfaGram: shows the hidden chats after their code, or hides them again.
-    func alfaToggleHiddenChats() {
-        guard self.isNodeLoaded, self.view.window != nil else {
-            return
-        }
-        let presentationData = self.presentationData
-        let showInfo: (String) -> Void = { [weak self] text in
-            self?.present(UndoOverlayController(presentationData: presentationData, content: .info(title: nil, text: text, timeout: 3.0, customUndoText: nil), elevatedLayout: false, animateInAsReplacement: true, action: { _ in
-                return false
-            }), in: .current)
-        }
-        if !AlfaHiddenChats.isEnabled {
-            showInfo(AlfaCyrillic.ui("Yashirin chatlar yoqilmagan: Sozlamalar → AlfaGram → «Yashirin chatlar»"))
-            return
-        }
-        if AlfaHiddenChats.isRevealed {
-            AlfaHiddenChats.setRevealed(false)
-            showInfo(AlfaCyrillic.ui("Yashirin chatlar yana yashirildi"))
-            return
-        }
-        AlfaHiddenChatsUI.askCode(from: self, title: AlfaCyrillic.ui("Yashirin chatlar"), completion: { success in
-            if success {
-                AlfaHiddenChats.setRevealed(true)
-                showInfo(AlfaCyrillic.ui("Yashirin chatlar ko'rsatildi. Yana yashirish uchun sarlavhani bosib turing"))
-            }
-        })
     }
 
     /// AlfaGram: every loaded tab (not only the current one) rebuilds its rows.
@@ -3541,7 +3502,6 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController,
                             }
                         })))
                         
-                        if !AlfaSettings.stealthStories {
                         items.append(.action(ContextMenuActionItem(text: presentationData.strings.StoryFeed_ViewAnonymously, icon: { theme in
                             return generateTintedImage(image: UIImage(bundleImageName: self.context.isPremium ? "Chat/Context Menu/Eye" : "Chat/Context Menu/EyeLocked"), color: theme.contextMenu.primaryColor)
                         }, action: { [weak self] _, a in
@@ -3565,7 +3525,6 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController,
                                 })
                             }
                         })))
-                        }
                         
                         let hideText: String
                         if self.location == .chatList(groupId: .archive) {

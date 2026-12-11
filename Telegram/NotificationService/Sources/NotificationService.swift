@@ -529,25 +529,20 @@ private struct NotificationContent: CustomStringConvertible {
 
     /// AlfaGram: "new message" in the app's language, shown instead of a locked chat's text.
     var alfaLockedText: String?
-    /// AlfaGram: the locked-chat / hidden-account check was already applied.
+    /// AlfaGram: the locked-chat / paused-account check was already applied.
     var alfaChecked = false
 
-    /// AlfaGram: a hidden account's notification is not shown at all; a locked chat's shows only
+    /// AlfaGram: a paused account's notification is not shown at all; a locked chat's shows only
     /// "AlfaGram — new message" (no sender, text, picture or Siri suggestion).
     private func alfaFiltered() -> NotificationContent? {
         guard let peerIdString = self.userInfo["peerId"] as? String, let peerIdValue = Int64(peerIdString), let accountString = self.userInfo["alfaAccountPeerId"] as? String, let accountValue = Int64(accountString) else {
             return nil
         }
         let accountPeerId = PeerId(accountValue)
-        if AlfaHiddenAccounts.isHidden(accountPeerId: accountPeerId) || AlfaPausedAccounts.isPaused(accountPeerId: accountPeerId) {
-            var hidden = NotificationContent(isLockedMessage: nil)
-            hidden.alfaChecked = true
-            return hidden
-        }
-        if AlfaHiddenChats.isHidden(accountPeerId: accountPeerId, peerId: PeerId(peerIdValue)) {
-            var hidden = NotificationContent(isLockedMessage: nil)
-            hidden.alfaChecked = true
-            return hidden
+        if AlfaPausedAccounts.isPaused(accountPeerId: accountPeerId) {
+            var paused = NotificationContent(isLockedMessage: nil)
+            paused.alfaChecked = true
+            return paused
         }
         if AlfaChatLock.isLocked(accountPeerId: accountPeerId, peerId: PeerId(peerIdValue)) {
             var locked = self

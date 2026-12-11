@@ -204,7 +204,6 @@ enum PeerInfoSettingsSection {
     case wallet
     case alfaGram
     case alfaHelp
-    case alfaHiddenAccounts
     case alfaLink
 }
 

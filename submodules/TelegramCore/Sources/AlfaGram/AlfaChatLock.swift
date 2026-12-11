@@ -3,7 +3,7 @@ import Postbox
 import SwiftSignalKit
 
 /// The App Group's defaults ("group.<app bundle id>"), shared by the app and its extensions
-/// (the notification service reads the locked chats and hidden accounts from here).
+/// (the notification service reads the locked chats and paused accounts from here).
 enum AlfaSharedDefaults {
     static let value: UserDefaults = {
         var bundleId = Bundle.main.bundleIdentifier ?? ""
@@ -118,42 +118,3 @@ public enum AlfaPausedAccounts {
     }
 }
 
-/// AlfaGram: accounts hidden from the accounts list, the account switcher and quick actions.
-/// They are reached only from AlfaGram settings → «Maxfiy akkauntlar» after Face ID / the passcode.
-public enum AlfaHiddenAccounts {
-    private static let key = "alfa_hidden_accounts"
-
-    public static func ids() -> Set<Int64> {
-        // AlfaGram: hidden accounts were removed from the iOS app (App Review 5.6) — nothing is hidden.
-        return Set()
-    }
-
-    public static func isHidden(accountPeerId: PeerId) -> Bool {
-        return ids().contains(accountPeerId.toInt64())
-    }
-
-    public static func setHidden(accountPeerId: PeerId, hidden: Bool) {
-        var values = ids()
-        if hidden {
-            values.insert(accountPeerId.toInt64())
-        } else {
-            values.remove(accountPeerId.toInt64())
-        }
-        AlfaSharedDefaults.value.set(values.map { NSNumber(value: $0) }, forKey: key)
-        NotificationCenter.default.post(name: AlfaSettings.didChangeNotification, object: nil, userInfo: ["key": "hiddenAccounts"])
-    }
-
-    /// The hidden account ids now and after every change.
-    public static func idsSignal() -> Signal<Set<Int64>, NoError> {
-        return Signal { subscriber in
-            subscriber.putNext(AlfaHiddenAccounts.ids())
-            let observer = NotificationCenter.default.addObserver(forName: AlfaSettings.didChangeNotification, object: nil, queue: nil, using: { _ in
-                subscriber.putNext(AlfaHiddenAccounts.ids())
-            })
-            return ActionDisposable {
-                NotificationCenter.default.removeObserver(observer)
-            }
-        }
-        |> distinctUntilChanged
-    }
-}

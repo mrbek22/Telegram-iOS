@@ -6842,7 +6842,7 @@ public final class StoryItemSetContainerComponent: Component {
                         self.requestSave()
                     })))
                     
-                    if case let .user(accountUser) = component.slice.effectivePeer, !isLiveStream, !AlfaSettings.stealthStories {
+                    if case let .user(accountUser) = component.slice.effectivePeer, !isLiveStream {
                         items.append(.action(ContextMenuActionItem(text: component.strings.Story_ContextStealthMode, icon: { theme in
                             return generateTintedImage(image: UIImage(bundleImageName: accountUser.isPremium ? "Chat/Context Menu/Eye" : "Chat/Context Menu/EyeLocked"), color: theme.contextMenu.primaryColor)
                         }, action: { [weak self] _, a in
@@ -7553,8 +7553,8 @@ public final class StoryItemSetContainerComponent: Component {
                             }
                             self.beginPictureInPicture()
                         })))
-                    } else if !component.slice.item.storyItem.isForwardingDisabled || AlfaSettings.unrestrictedSave {
-                        // AlfaGram: story'ni galereyaga saqlash — Premium shart emas
+                    } else if !component.slice.item.storyItem.isForwardingDisabled {
+                        // AlfaGram: story'ni galereyaga saqlash — Premium shart emas (muallif ruxsat bergan story'lar)
                         let saveText: String = component.strings.Story_Context_SaveToGallery
                         items.append(.action(ContextMenuActionItem(text: saveText, icon: { theme in
                             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Download"), color: theme.contextMenu.primaryColor)
@@ -7569,7 +7569,7 @@ public final class StoryItemSetContainerComponent: Component {
                         })))
                     }
                     
-                    if case .user = component.slice.effectivePeer, !isLiveStream, !AlfaSettings.stealthStories {
+                    if case .user = component.slice.effectivePeer, !isLiveStream {
                         items.append(.action(ContextMenuActionItem(text: component.strings.Story_ContextStealthMode, icon: { theme in
                             return generateTintedImage(image: UIImage(bundleImageName: accountUser.isPremium ? "Chat/Context Menu/Eye" : "Chat/Context Menu/EyeLocked"), color: theme.contextMenu.primaryColor)
                         }, action: { [weak self] _, a in

@@ -1,7 +1,7 @@
 import Foundation
 import LocalAuthentication
 
-/// AlfaGram: Face ID / Touch ID, with the device passcode as the fallback (for locked chats and hidden accounts).
+/// AlfaGram: Face ID / Touch ID, with the device passcode as the fallback (for locked chats).
 public enum AlfaAuth {
     /// Calls `completion` on the main queue. A device without any passcode cannot check anything, so it passes.
     public static func authenticate(reason: String, completion: @escaping (Bool) -> Void) {

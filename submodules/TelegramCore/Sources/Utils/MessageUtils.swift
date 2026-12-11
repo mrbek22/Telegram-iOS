@@ -560,10 +560,6 @@ public extension Message {
     }
     
     func isCopyProtected() -> Bool {
-        // AlfaGram: cheklovsiz saqlash
-        if AlfaSettings.unrestrictedSave {
-            return false
-        }
         if self.flags.contains(.CopyProtected) {
             return true
         } else if let group = self.peers[self.id.peerId] as? TelegramGroup, group.flags.contains(.copyProtectionEnabled) {

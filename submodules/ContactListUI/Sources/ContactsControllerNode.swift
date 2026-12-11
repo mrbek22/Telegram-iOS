@@ -66,7 +66,6 @@ final class ContactsControllerNode: ASDisplayNode, ASGestureRecognizerDelegate {
     var requestOpenDisabledPeerFromSearch: ((EnginePeer, ChatListDisabledPeerReason) -> Void)?
     var requestAddContact: ((String) -> Void)?
     var openInvite: (() -> Void)?
-    var openAlfaProfileLog: (() -> Void)?
     var openAlfaNewGroup: (() -> Void)?
     var openAlfaNewChannel: (() -> Void)?
     var openQrScan: (() -> Void)?
@@ -105,7 +104,7 @@ final class ContactsControllerNode: ASDisplayNode, ASGestureRecognizerDelegate {
         
         let presentation = combineLatest(sortOrder, self.stringsPromise.get())
         |> map { sortOrder, strings -> ContactListPresentation in
-            // AlfaGram: New Group / New Channel above «Profile changes».
+            // AlfaGram: New Group / New Channel.
             let options = [ContactListAdditionalOption(title: strings.Contacts_InviteFriends, icon: .generic(UIImage(bundleImageName: "Contact List/AddMemberIcon")!), action: {
                 inviteImpl?()
             }), ContactListAdditionalOption(title: strings.Compose_NewGroup, icon: .generic(UIImage(bundleImageName: "Contact List/CreateGroupActionIcon")!), action: {
@@ -113,7 +112,6 @@ final class ContactsControllerNode: ASDisplayNode, ASGestureRecognizerDelegate {
             }), ContactListAdditionalOption(title: strings.Compose_NewChannel, icon: .generic(UIImage(bundleImageName: "Contact List/CreateChannelActionIcon")!), action: {
                 alfaNewChannelImpl?()
             })]
-            // AlfaGram: «Profile changes» log removed from the iOS app (App Review 5.6).
             switch sortOrder {
                 case .presence:
                     return .orderedByPresence(options: options)

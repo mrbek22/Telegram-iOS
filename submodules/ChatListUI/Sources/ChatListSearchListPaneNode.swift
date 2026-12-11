@@ -2080,10 +2080,6 @@ final class ChatListSearchListPaneNode: ASDisplayNode, ChatListSearchPaneNode {
         if enableRecentlySearched {
             fixedRecentlySearchedPeers = context.engine.peers.recentlySearchedPeers()
             |> map { peers -> [RecentlySearchedPeer] in
-                // AlfaGram: hidden chats are not among the recent searches.
-                return peers.filter { !AlfaHiddenChats.isHiddenNow(accountPeerId: context.account.peerId, peerId: $0.peer.peerId) }
-            }
-            |> map { peers -> [RecentlySearchedPeer] in
                 var result: [RecentlySearchedPeer] = []
                 let _ = previousRecentlySearchedPeerOrder.modify { current in
                     var updated: [EnginePeer.Id] = []
@@ -2431,9 +2427,6 @@ final class ChatListSearchListPaneNode: ASDisplayNode, ChatListSearchPaneNode {
                     }
                 } else {
                     let fixedOrRemovedRecentlySearchedPeers = context.engine.peers.recentlySearchedPeers()
-                    |> map { peers -> [RecentlySearchedPeer] in
-                        return peers.filter { !AlfaHiddenChats.isHiddenNow(accountPeerId: context.account.peerId, peerId: $0.peer.peerId) }
-                    }
                     |> map { peers -> [RecentlySearchedPeer] in
                         let allIds = peers.map(\.peer.peerId)
 

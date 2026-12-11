@@ -10,12 +10,6 @@ import EncryptionProvider
 /// delivery reports.
 extension ReplayContext {
     func applyAddMessages(_ messages: [StoreMessage], _ location: AddMessagesLocation) {
-        // AlfaGram: shaxsiy chatga kelgan xabar — yozish "yuborildi" bo'ladi
-        for message in messages {
-            if case let .Id(id) = message.id, id.peerId.namespace == Namespaces.Peer.CloudUser, message.flags.contains(.Incoming) {
-                AlfaTypingLog.messageReceived(accountPeerId: accountPeerId, userId: id.peerId, timestamp: message.timestamp)
-            }
-        }
         let atTheTop = location == .UpperHistoryBlock || location == .InOrder
         if atTheTop {
             for message in messages {
@@ -397,7 +391,7 @@ extension ReplayContext {
                 generatedEvent = reactionGeneratedEvent(previousMessage.reactionsAttribute, message.reactionsAttribute, message: message, transaction: transaction)
             }
 
-            return .update(alfaKeepingExpiringMedia(previous: previousMessage, updated: alfaMessageWithEditHistory(previous: previousMessage, updated: mergedServerMessageUpdate(previous: previousMessage, updated: message))))
+            return .update(alfaMessageWithEditHistory(previous: previousMessage, updated: mergedServerMessageUpdate(previous: previousMessage, updated: message)))
         })
         // A fetch in flight may be bringing the message with its old content, over the edited one or, with none stored
         // here, instead of it; it stores this edit in its place (Postbox's record of recent edits,

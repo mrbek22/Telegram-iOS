@@ -2155,9 +2155,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleDidEnterBackground() {
-        // AlfaGram: locked chats ask again after the app was in the background; hidden chats hide again.
+        // AlfaGram: locked chats ask again after the app was in the background.
         AlfaChatLock.relockAll()
-        AlfaHiddenChats.setRevealed(false)
         let _ = (self.sharedContextPromise.get()
         |> take(1)
         |> deliverOnMainQueue).start(next: { sharedApplicationContext in
